@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="../../BootStrap/bootstrap-5.3.7-dist/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <title>Document</title>
+    <style>
+        body {
+            background-image: url("https://wallpaperaccess.com/full/2109999.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+        }
+        .bg-info {
+            background: linear-gradient(45deg, #8e2de2, #4a00e0);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-info p-3">
+        <a href="" class="navbar-brand ms-1 text-light ">Student Portal</a>
+    </nav>
+    <div class="row m-3">
+        <div class="col-3"><button class="btn bg-info" id="all">All Students</button></div>
+        <div class="col-3"><button class="btn bg-info" id="male">Male Students</button></div>
+        <div class="col-3"><button class="btn bg-info" id="female">Female Students</button></div>
+        <div class="col-3"><input type="text" placeholder="Search Here.." id="search" class="form-control"></div>
+    </div>
+    <section class="mt-5">
+        <div class="w-75 m-auto text-center">
+            <table class="table table-light">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                    </tr>
+                </thead>
+                <tbody id="data"></tbody>
+            </table>
+        </div>
+    </section>
+    <script>
+        let students = [
+            { id: 101, name: "shasi", gender: "female" },
+            { id: 102, name: "teja", gender: "female" },
+            { id: 103, name: "ramamohan", gender: "male" },
+            { id: 104, name: "parvathi", gender: "female" },
+            { id: 105, name: "chandra", gender: "male" },
+            { id: 106, name: "paddu", gender: "female" },
+            { id: 107, name: "vani", gender: "female" },
+            { id: 108, name: "nandu", gender: "male" },
+            { id: 109, name: "nikhil", gender: "male" },
+            { id: 110, name: "lohitha", gender: "female" },
+           
+        ]
+        let data = document.getElementById('data');
+        let all = document.getElementById('all');
+        let male = document.getElementById('male');
+        let female = document.getElementById('female');
+        let search = document.getElementById('search');
+        all.addEventListener('click', () => {
+            display(students);
+        })
+        male.addEventListener('click', () => {
+            display(malestudents);
+        })
+        female.addEventListener('click', () => {
+            display(femalestudents);
+        })
+        function display(arr) {
+            let res = ``;
+            arr.forEach((ele) => {
+                res += `<tr>
+                        <td>${ele.id}</td>
+                        <td>${ele.name}</td>
+                        <td>${ele.gender}</td>
+                    </tr>`;
+            });
+            data.innerHTML = res;
+        }
+        let malestudents = students.filter((student) => student.gender == "male")
+        let femalestudents = students.filter((student) => student.gender == "female")
+
+        search.addEventListener("keyup", () => {
+            let text = search.value.toLowerCase();
+            let filteredStudents = students.filter((stu) =>
+                stu.name.toLowerCase().includes(text)
+            );
+            display(filteredStudents);
+        });
+    </script>
+</body>
+</html>
